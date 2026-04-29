@@ -1,0 +1,45 @@
+---
+- name: Install dependencies
+  ansible.builtin.dnf:
+    name:
+      - wget
+    state: present
+  tags:
+    - packages
+
+- name: Download ClickHouse RPMs
+  ansible.builtin.shell: |
+    cd /tmp
+    wget -q {{ clickhouse_packages_url }}/clickhouse-common-static-{{ clickhouse_version }}.x86_64.rpm
+    wget -q {{ clickhouse_packages_url }}/clickhouse-client-{{ clickhouse_version }}.x86_64.rpm
+    wget -q {{ clickhouse_packages_url }}/clickhouse-server-{{ clickhouse_version }}.x86_64.rpm
+  args:
+    creates: /tmp/clickhouse-server-{{ clickhouse_version }}.x86_64.rpm
+  tags:
+    - download
+
+- name: Install ClickHouse packages
+  ansible.builtin.dnf:
+    name:
+      - /tmp/clickhouse-common-static-{{ clickhouse_version }}.x86_64.rpm
+      - /tmp/clickhouse-client-{{ clickhouse_version }}.x86_64.rpm
+      - /tmp/clickhouse-server-{{ clickhouse_version }}.x86_64.rpm
+    state: present
+    disable_gpg_check: true
+  notify: Start clickhouse service
+  tags:
+    - install
+
+- name: Flush handlers
+  ansible.builtin.meta: flush_handlers
+  tags:
+    - always
+
+- name: Wait for ClickHouse to start
+  ansible.builtin.wait_for:
+    port: 9000
+    host: localhost
+    delay: 5
+    timeout: 30
+  tags:
+    - always

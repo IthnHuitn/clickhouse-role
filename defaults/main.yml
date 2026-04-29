@@ -1,0 +1,3 @@
+---
+clickhouse_version: "26.3.9.8"
+clickhouse_packages_url: "https://packages.clickhouse.com/rpm/stable"
