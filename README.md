@@ -1,38 +1,36 @@
-Role Name
-=========
+# ClickHouse Role
 
-A brief description of the role goes here.
+Роль Ansible для установки ClickHouse на современные RPM-based дистрибутивы (Fedora, AlmaLinux, Rocky Linux) через прямые ссылки на RPM-пакеты.
 
-Requirements
-------------
+## Требования
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- Ansible 2.9+
+- RPM-based дистрибутив (Fedora 37+, AlmaLinux 10+, Rocky Linux 9+)
+- Доступ к https://packages.clickhouse.com
 
-Role Variables
---------------
+## Переменные
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+| Переменная | Значение по умолчанию | Описание |
+|------------|------------------------|----------|
+| `clickhouse_version` | `26.3.9.8` | Версия ClickHouse для установки |
+| `clickhouse_packages_url` | `https://packages.clickhouse.com/rpm/lts` | URL репозитория ClickHouse |
 
-Dependencies
-------------
+## Использование
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+```yaml
+- hosts: clickhouse
+  become: true
+  roles:
+    - role: clickhouse-role
+      vars:
+        clickhouse_version: "26.3.9.8"
+```
+## Установка
 
-Example Playbook
-----------------
+```bash
+ansible-galaxy install git+https://github.com/IthnHuitn/clickhouse-role.git
+```
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+## Автор
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
-
-License
--------
-
-BSD
-
-Author Information
-------------------
-
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+## `IthnHuitn`
